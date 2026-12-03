@@ -1,0 +1,71 @@
+media:
+  input: images
+  output: images
+content:
+  - name: posts
+    label: Yazılar
+    type: file
+    path: posts.json
+    list: true
+    fields:
+      - name: title
+        label: Başlık
+        type: string
+        required: true
+      - name: category
+        label: Kategori
+        type: string
+        required: true
+      - name: place
+        label: Yer (isteğe bağlı)
+        type: string
+      - name: date
+        label: Tarih (isteğe bağlı, yeni tarih üstte görünür)
+        type: date
+      - name: cover
+        label: Kapak fotoğrafı
+        type: image
+      - name: text
+        label: Yazı
+        type: rich-text
+        description: "Kalın ve italik düğmelerini kullanabilirsin. Renkli yazı için: {kırmızı}metin{/} (renkler: kırmızı, turuncu, yeşil, mavi, mor)."
+      - name: photos
+        label: Albüm fotoğrafları
+        type: image
+        list: true
+  - name: about
+    label: Hakkımda
+    type: file
+    path: about.json
+    fields:
+      - name: heading
+        label: Başlık
+        type: string
+      - name: photo
+        label: Fotoğraf (isteğe bağlı)
+        type: image
+      - name: text
+        label: Yazı
+        type: rich-text
+        description: "Renkli yazı için: {mavi}metin{/} (kırmızı, turuncu, yeşil, mavi, mor)."
+  - name: settings
+    label: Site ayarları
+    type: file
+    path: settings.json
+    fields:
+      - name: font
+        label: Yazı tipi
+        type: select
+        default: klasik
+        options:
+          values:
+            - value: klasik
+              label: Klasik (Source Serif + Inter)
+            - value: zarif
+              label: Zarif (Playfair Display + Lato)
+            - value: okunakli
+              label: Okunaklı (Merriweather + Open Sans)
+            - value: modern
+              label: Modern (Poppins)
+            - value: edebi
+              label: Edebî (Lora + Nunito Sans)
